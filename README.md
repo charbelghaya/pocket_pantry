@@ -46,8 +46,6 @@ testing and a simple widget system.
 
 ## One thing I would improve
 
-## One thing I would improve
-
 Add a search box and status filter chips (All, Expired, Soon, OK) above the
 list on the main screen. The search box would show only the items whose name
 contains the typed text, and the chips would show only the items with the
