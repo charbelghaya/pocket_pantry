@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/pantry_store.dart';
 import '../logic/pantry_logic.dart';
+import 'form_screen.dart';  
 
 class ListScreen extends StatelessWidget {
   const ListScreen({super.key, required this.store});
@@ -58,7 +59,9 @@ class ListScreen extends StatelessWidget {
                 ),
           floatingActionButton: FloatingActionButton.extended(
             // Step 6 will open the add screen here.
-            onPressed: () {},
+            onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => FormScreen(store: store)),
+),
             icon: const Icon(Icons.add),
             label: const Text('Add item'),
           ),
