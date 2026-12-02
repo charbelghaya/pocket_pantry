@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/pantry_store.dart';
 import '../logic/pantry_logic.dart';
 import 'form_screen.dart';  
+import 'detail_screen.dart';
 
 class ListScreen extends StatelessWidget {
   const ListScreen({super.key, required this.store});
@@ -53,7 +54,11 @@ class ListScreen extends StatelessWidget {
                         ),
                       ),
                       // Step 8 will open the detail screen here.
-                      onTap: () {},
+                      onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                      builder: (_) => DetailScreen(store: store, itemId: item.id),
+                      ),
+                      ),
                     );
                   },
                 ),
