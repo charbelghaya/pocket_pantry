@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 
 import '../data/pantry_store.dart';
 import '../models/pantry_item.dart';
+import '../services/barcode_service.dart';
 
 class FormScreen extends StatefulWidget {
   const FormScreen({super.key, required this.store, this.item});
@@ -21,6 +22,10 @@ class _FormScreenState extends State<FormScreen> {
   late final TextEditingController _nameController;
   late final TextEditingController _quantityController;
   final _dateController = TextEditingController();
+  final _barcodeController = TextEditingController();
+  final _barcodeService = BarcodeService();
+  bool _loading = false;
+  String? _lookupMessage;
   late String _unit;
   DateTime? _expiry;
 
@@ -48,6 +53,7 @@ class _FormScreenState extends State<FormScreen> {
     _nameController.dispose();
     _quantityController.dispose();
     _dateController.dispose();
+    _barcodeController.dispose();
     super.dispose();
   }
 
@@ -94,6 +100,34 @@ class _FormScreenState extends State<FormScreen> {
     return null;
   }
 
+  Future<void> _lookup() async {
+    final barcode = _barcodeController.text.trim();
+    if (barcode.isEmpty) {
+      setState(() => _lookupMessage = 'Enter a barcode first');
+      return;
+    }
+
+    setState(() {
+      _loading = true; // shows the spinner and disables the button
+      _lookupMessage = null;
+    });
+
+    final result = await _barcodeService.lookup(barcode);
+    if (!mounted) return; // the screen may have been closed while waiting
+
+    setState(() {
+      _loading = false;
+      switch (result.status) {
+        case LookupStatus.found:
+          _nameController.text = result.name!;
+        case LookupStatus.notFound:
+          _lookupMessage = 'Product not found';
+        case LookupStatus.failed:
+          _lookupMessage = 'No connection, try again';
+      }
+    });
+  }
+
   Future<void> _save() async {
     // Nothing is saved unless every field is valid.
     if (!_formKey.currentState!.validate()) return;
@@ -138,6 +172,44 @@ class _FormScreenState extends State<FormScreen> {
               ),
               validator: _validateName,
             ),
+            const SizedBox(height: 16),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: TextFormField(
+                    controller: _barcodeController,
+                    keyboardType: TextInputType.number,
+                    decoration: const InputDecoration(
+                      labelText: 'Barcode (optional)',
+                      border: OutlineInputBorder(),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                SizedBox(
+                  height: 56,
+                  child: FilledButton(
+                    onPressed: _loading ? null : _lookup,
+                    child: _loading
+                        ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Text('Look up'),
+                  ),
+                ),
+              ],
+            ),
+            if (_lookupMessage != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  _lookupMessage!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ),
             const SizedBox(height: 16),
             TextFormField(
               controller: _dateController,
