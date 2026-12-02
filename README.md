@@ -1,17 +1,55 @@
-# pocket_pantry
+# PocketPantry
 
-A new Flutter project.
+**Name:** Charbel Ghaya
+**Student ID:** 202400075
+**Course:** GIN528 – Mobile Programming, Final Exam Part 1
 
-## Getting Started
+PocketPantry records the food you have at home and shows what expires soon.
 
-This project is a starting point for a Flutter application.
+## My personal rules (from ID 202400075)
 
-A few resources to get you started if this is your first Flutter project:
+| Rule | Calculation | Result |
+|---|---|---|
+| A. Soon threshold | Last digit is 5 | **2 days** |
+| B. Sort order | Second-to-last digit is 7 (odd) | **By name** A-Z; same name: fewest days left first |
+| C. Extra field | 2+0+2+4+0+0+0+7+5 = 20; 20 ÷ 3 = 6 remainder 2 | **Quantity and unit** (whole number > 0, unit pcs / kg / L) |
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Status: `daysLeft < 0` Expired, `0..2` Soon, `> 2` OK.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Framework
+
+Flutter, because one Dart codebase builds the Android app, and it has built-in
+testing and a simple widget system.
+
+## How to run
+
+    flutter pub get
+    flutter run
+
+## How to run the tests
+
+    flutter test
+
+## Screenshots
+
+| Empty list | List (Expired, Soon, OK) |
+|---|---|
+| <img src="screenshots/empty.jpeg" width="250"> | <img src="screenshots/list.jpeg" width="250"> |
+
+| Add form | Form with errors |
+|---|---|
+| <img src="screenshots/form.jpeg" width="250"> | <img src="screenshots/form_errors.jpeg" width="250"> |
+
+| Detail | Delete dialog |
+|---|---|
+| <img src="screenshots/detail.jpeg" width="250"> | <img src="screenshots/delete_dialog.jpeg" width="250"> |
+
+## One thing I would improve
+
+## One thing I would improve
+
+Add a search box and status filter chips (All, Expired, Soon, OK) above the
+list on the main screen. The search box would show only the items whose name
+contains the typed text, and the chips would show only the items with the
+chosen status. Both would only change what is displayed: the sort rule (by
+name A-Z, same name: fewest days left first) and the status rule stay the same.
